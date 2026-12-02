@@ -1,0 +1,73 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Podverse organization defaults: stable releases only, Node on even LTS majors, major updates approved from the Dependency Dashboard, and no automerge.",
+  "extends": ["config:recommended"],
+  "timezone": "America/Chicago",
+  "schedule": ["before 8am on monday"],
+  "labels": ["dependencies"],
+  "prConcurrentLimit": 5,
+  "prHourlyLimit": 2,
+  "automerge": false,
+  "platformAutomerge": false,
+  "ignoreUnstable": true,
+  "minimumReleaseAge": "3 days",
+  "minimumReleaseAgeBehaviour": "timestamp-optional",
+  "osvVulnerabilityAlerts": true,
+  "vulnerabilityAlerts": {
+    "labels": ["dependencies", "security"],
+    "schedule": ["at any time"],
+    "automerge": false
+  },
+  "major": {
+    "dependencyDashboardApproval": true
+  },
+  "nix": {
+    "enabled": false
+  },
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "The Node major in a flake devShell (nodejs_24) follows the same Node LTS rules as .nvmrc and the Dockerfiles.",
+      "managerFilePatterns": ["/(^|/)flake\\.nix$/"],
+      "matchStrings": ["nodejs_(?<currentValue>\\d+)\\b"],
+      "depNameTemplate": "node",
+      "packageNameTemplate": "node",
+      "datasourceTemplate": "node-version",
+      "versioningTemplate": "node"
+    }
+  ],
+  "packageRules": [
+    {
+      "description": "npm minor and patch updates land in one pull request.",
+      "matchManagers": ["npm"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "groupName": "npm non-major",
+      "groupSlug": "npm-non-major"
+    },
+    {
+      "description": "GitHub Actions minor and patch updates land in one pull request.",
+      "matchManagers": ["github-actions"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "groupName": "github-actions non-major",
+      "groupSlug": "github-actions-non-major"
+    },
+    {
+      "description": "Node updates stay on even LTS majors, and a Node update lands in one pull request across every file that pins it. Odd majors are Current releases that never become LTS.",
+      "matchDatasources": ["node-version", "docker"],
+      "matchPackageNames": ["node"],
+      "allowedVersions": "/^[0-9]*[02468](\\.[0-9]+){0,2}(-[A-Za-z0-9.]+)?$/",
+      "groupName": "node",
+      "groupSlug": "node"
+    },
+    {
+      "description": "@types/node follows the same even LTS majors as Node.",
+      "matchPackageNames": ["@types/node"],
+      "allowedVersions": "/^[0-9]*[02468](\\.[0-9]+){0,2}$/"
+    },
+    {
+      "description": "Podverse image tags come from the publish and deploy flow, so Renovate leaves them alone.",
+      "matchPackageNames": ["ghcr.io/podverse/**"],
+      "enabled": false
+    }
+  ]
+}
