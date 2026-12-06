@@ -22,6 +22,7 @@ a person.
 | `minimumReleaseAge: "3 days"` | A release waits three days before it is proposed. |
 | `minimumReleaseAgeBehaviour: "timestamp-optional"` | An update with no publish timestamp, such as many Docker tags, is not held back forever. |
 | `major.dependencyDashboardApproval` | A major update is listed on the Dependency Dashboard issue and opens a pull request only after someone checks its box. |
+| `major.addLabels` | That pull request is labeled `major`, next to `dependencies`. |
 | Node `allowedVersions` | `node` (`.nvmrc`, Dockerfiles, `node-version`) and `@types/node` move only to even majors. Odd majors never become LTS. |
 | `node` group | A Node update is one pull request across `.nvmrc`, Dockerfiles, CI, and manifests, so the files never disagree. |
 | `nodejs_<major>` regex manager | The Node major in a `flake.nix` devShell moves with the rest of the Node LTS change. |

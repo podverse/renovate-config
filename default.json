@@ -19,7 +19,8 @@
     "automerge": false
   },
   "major": {
-    "dependencyDashboardApproval": true
+    "dependencyDashboardApproval": true,
+    "addLabels": ["major"]
   },
   "nix": {
     "enabled": false
